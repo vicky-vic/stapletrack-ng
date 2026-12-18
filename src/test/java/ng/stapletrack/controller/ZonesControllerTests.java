@@ -27,6 +27,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import ng.stapletrack.config.SecurityConfig;
 import ng.stapletrack.entity.Zone;
 import ng.stapletrack.service.NigeriaMapRenderer;
 import ng.stapletrack.service.Spread;
@@ -36,7 +37,7 @@ import ng.stapletrack.service.ZonesService.ZonePrice;
 
 /** Renders the zones page against a mocked service and the real map file — no database needed. */
 @WebMvcTest(ZonesController.class)
-@Import(NigeriaMapRenderer.class)
+@Import({ NigeriaMapRenderer.class, SecurityConfig.class })
 class ZonesControllerTests {
 
 	private static final String RICE = "Rice local sold loose";

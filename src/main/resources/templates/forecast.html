@@ -17,8 +17,7 @@
 	<th:block th:unless="${hasData}">
 		<div class="empty-state">
 			<h3>No data yet</h3>
-			<p>Upload NBS Selected Food Prices Watch files to build a forecast.</p>
-			<a class="btn-st-primary d-inline-block text-decoration-none" th:href="@{/upload}">Upload a release</a>
+			<p class="mb-0">Forecasts will appear here once data is published. Check back soon.</p>
 		</div>
 	</th:block>
 
@@ -120,7 +119,7 @@
 					<li><strong>No outside shocks.</strong> Fuel-price changes, exchange-rate swings, insecurity in producing
 						regions, transport costs and policy changes such as import bans or tariffs can all move prices
 						sharply and are not in the model.</li>
-					<li><strong>Gaps are real gaps.</strong> Months without an uploaded release are left out rather than filled
+					<li><strong>Gaps are real gaps.</strong> Months with no published data are left out rather than filled
 						in; the model uses the actual month spacing.</li>
 				</ul>
 				<p class="mb-0">
@@ -133,7 +132,7 @@
 			<h3>Not enough data for a forecast</h3>
 			<p class="mb-0">
 				<span th:text="${selectedItem}">This item</span> needs at least three months of national prices.
-				Upload more NBS releases to build a forecast.
+				A forecast will appear as more months are published.
 			</p>
 		</div>
 	</th:block>

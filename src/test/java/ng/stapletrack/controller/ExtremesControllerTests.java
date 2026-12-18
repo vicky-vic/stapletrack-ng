@@ -18,8 +18,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
+import ng.stapletrack.config.SecurityConfig;
 import ng.stapletrack.service.ExtremesService;
 import ng.stapletrack.service.ExtremesService.Extremes;
 import ng.stapletrack.service.ExtremesService.StatePair;
@@ -27,6 +29,7 @@ import ng.stapletrack.service.ExtremesService.StatePrice;
 
 /** Renders the extremes page against a mocked service — no database needed. */
 @WebMvcTest(ExtremesController.class)
+@Import(SecurityConfig.class)
 class ExtremesControllerTests {
 
 	private static final String RICE = "Rice local sold loose";

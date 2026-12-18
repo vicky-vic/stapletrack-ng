@@ -12,7 +12,7 @@
 	<th:block th:if="${hasData}">
 		<p class="lead-st mb-5">
 			National average prices from the NBS Selected Food Prices Watch, covering
-			<span th:text="${monthCount}">11</span> months of data. Gaps mark months no uploaded release covers.
+			<span th:text="${monthCount}">11</span> months of data. Gaps mark months with no published data.
 			The dashed tail is a <a th:href="@{/forecast}">3-month forecast</a> from the last 12 months' trend,
 			with its 95% range shaded.
 		</p>
@@ -42,11 +42,10 @@
 	</th:block>
 
 	<th:block th:unless="${hasData}">
-		<p class="lead-st mb-5">Charts appear once you upload NBS releases.</p>
+		<p class="lead-st mb-5">Charts appear here as soon as price data is published.</p>
 		<div class="empty-state">
 			<h3>No data yet</h3>
-			<p>Upload your first NBS Selected Food Prices Watch file to see national price trends.</p>
-			<a class="btn-st-primary d-inline-block text-decoration-none" th:href="@{/upload}">Upload a release</a>
+			<p class="mb-0">National price trends will appear here once data is published. Check back soon.</p>
 		</div>
 	</th:block>
 

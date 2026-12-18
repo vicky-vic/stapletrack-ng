@@ -2,12 +2,13 @@
 <html xmlns:th="http://www.thymeleaf.org"
 	th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, ~{::script})}">
 <head>
-	<title>Upload · StapleTrack NG</title>
+	<title>Admin · Import data · StapleTrack NG</title>
 </head>
 <body>
 <main class="container-st pt-5">
 
-	<h1 class="hero-title">Upload a monthly release</h1>
+	<p class="hero-eyebrow">Admin</p>
+	<h1 class="hero-title">Import a monthly release</h1>
 	<p class="lead-st mb-4">
 		Download the monthly <strong>Selected Food Prices Watch</strong> Excel file from the Reports section of
 		<a href="https://nigerianstat.gov.ng" target="_blank" rel="noopener">nigerianstat.gov.ng</a>
@@ -27,7 +28,7 @@
 		</details>
 	</div>
 
-	<form method="post" th:action="@{/upload}" enctype="multipart/form-data">
+	<form method="post" th:action="@{/admin/upload}" enctype="multipart/form-data">
 		<div class="upload-drop mb-4" id="uploadDrop">
 			<h3>Drop your .xlsx file here</h3>
 			<p>Or click to browse. Overlapping months will be deduplicated automatically.</p>

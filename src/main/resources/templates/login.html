@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, ~{})}">
+<head>
+	<title>Admin sign in · StapleTrack NG</title>
+</head>
+<body>
+<main class="container-st pt-5">
+
+	<div class="mx-auto" style="max-width: 420px;">
+		<p class="hero-eyebrow">Admin</p>
+		<h1 class="hero-title">Sign in</h1>
+
+		<div class="alert-st-error mb-4" role="alert" th:if="${param.error}">
+			Wrong username or password.
+		</div>
+		<div class="alert-st-info mb-4" role="status" th:if="${param.logout}">
+			You have been signed out.
+		</div>
+
+		<!--/* th:action adds the CSRF token Spring Security expects. */-->
+		<form class="chart-card" method="post" th:action="@{/login}">
+			<div class="mb-3">
+				<label class="form-label" for="username">Username</label>
+				<input class="form-control" type="text" id="username" name="username"
+					autocomplete="username" required autofocus>
+			</div>
+			<div class="mb-4">
+				<label class="form-label" for="password">Password</label>
+				<input class="form-control" type="password" id="password" name="password"
+					autocomplete="current-password" required>
+			</div>
+			<button type="submit" class="btn-st-primary">Sign in</button>
+		</form>
+	</div>
+
+</main>
+</body>
+</html>

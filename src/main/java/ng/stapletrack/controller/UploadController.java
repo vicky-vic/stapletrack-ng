@@ -19,6 +19,7 @@ import ng.stapletrack.parser.NbsFormatException;
 import ng.stapletrack.service.ImportResult;
 import ng.stapletrack.service.ImportService;
 
+/** Admin-only data import (see SecurityConfig: everything under /admin requires the ADMIN role). */
 @Controller
 public class UploadController {
 
@@ -31,9 +32,9 @@ public class UploadController {
 		this.importService = importService;
 	}
 
-	@GetMapping("/upload")
+	@GetMapping("/admin/upload")
 	public String form(Model model) {
-		model.addAttribute("currentPage", "upload");
+		model.addAttribute("currentPage", "admin");
 		return "upload";
 	}
 
@@ -41,12 +42,12 @@ public class UploadController {
 	 * Imports the file and redirects back (POST-redirect-GET). flashType is
 	 * "success", "info" or "error", matching the alert-st-* classes.
 	 */
-	@PostMapping(path = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	@PostMapping(path = "/admin/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	public String upload(@RequestParam("file") MultipartFile file, RedirectAttributes redirect) {
 		if (file.isEmpty()) {
 			redirect.addFlashAttribute("flashType", "info");
 			redirect.addFlashAttribute("flashMessage", "Choose a file before clicking Upload.");
-			return "redirect:/upload";
+			return "redirect:/admin/upload";
 		}
 		try {
 			ImportResult result = importService.importFile(file);
@@ -65,7 +66,7 @@ public class UploadController {
 			log.error("Import failed for {}", file.getOriginalFilename(), e);
 			flashError(redirect, file, "Import failed and nothing was saved. See the server log for details.");
 		}
-		return "redirect:/upload";
+		return "redirect:/admin/upload";
 	}
 
 	private static String summary(String filename, ImportResult r) {

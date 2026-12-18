@@ -1,3 +1,6 @@
 # Copy this file to application-local.properties (same folder) and set your MySQL root password.
 # application-local.properties is git-ignored, so the real password never gets committed.
 spring.datasource.password=change_me
+
+# Password for the admin sign-in at /login (the admin page is /admin/upload). Username defaults to "admin".
+stapletrack.admin.password=2026

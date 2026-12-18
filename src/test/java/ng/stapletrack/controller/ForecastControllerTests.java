@@ -22,8 +22,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
+import ng.stapletrack.config.SecurityConfig;
 import ng.stapletrack.service.forecast.ForecastResult;
 import ng.stapletrack.service.forecast.ForecastResult.ForecastMeta;
 import ng.stapletrack.service.forecast.ForecastResult.ForecastPoint;
@@ -32,6 +34,7 @@ import ng.stapletrack.service.forecast.ForecastService;
 
 /** Renders the forecast page against a mocked service — no database needed. */
 @WebMvcTest(ForecastController.class)
+@Import(SecurityConfig.class)
 class ForecastControllerTests {
 
 	private static final String RICE = "Rice local sold loose";

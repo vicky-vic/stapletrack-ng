@@ -18,11 +18,11 @@ Food inflation is one of the most pressing issues Nigerian families face right n
 
 ## Features (MVP)
 
-### 1. File import
+### 1. Admin data import
 
-Upload the monthly NBS "Selected Food Prices Watch" Excel files exactly as published. The parser finds sheets and columns by their content rather than their position (NBS changes tab order and header wording between releases), and overlapping months are updated rather than duplicated. The landing page leads to upload or to the charts.
+A signed-in admin imports the monthly NBS "Selected Food Prices Watch" Excel files exactly as published, at `/admin/upload`. The public never sees this page: it isn't linked from the site, and Spring Security sends anyone who isn't signed in to the admin login. The parser finds sheets and columns by their content rather than their position (NBS changes tab order and header wording between releases), and overlapping months are updated rather than duplicated. Visitors only see the published charts.
 
-![Landing page with the upload and dashboard entry points](docs/screenshots/landing.png)
+![Landing page with the dashboard and zones entry points](docs/screenshots/landing.png)
 
 ### 2. National trend dashboard
 
@@ -52,7 +52,7 @@ Three-month projections of the national average from pure-Java linear regression
 
 ```mermaid
 flowchart TB
-    Browser["User's browser<br/>Uploads .xlsx, views charts"]
+    Browser["Browser<br/>Visitors view charts · admin imports .xlsx"]
     Presentation["Presentation layer<br/>Thymeleaf + Chart.js + Bootstrap"]
     Controllers["Spring MVC controllers<br/>Handle HTTP requests"]
     Services["Service layer<br/>Import, query, forecast orchestration"]
@@ -85,7 +85,7 @@ Three tables, each keyed by item and month:
 | Layer       | Choice                                            |
 |-------------|---------------------------------------------------|
 | Language    | Java 21                                           |
-| Framework   | Spring Boot 3.x (Web, Data JPA, Validation)       |
+| Framework   | Spring Boot 3.x (Web, Data JPA, Validation, Security) |
 | Templating  | Thymeleaf                                         |
 | Frontend    | Chart.js + Bootstrap (both via CDN, no build)     |
 | Database    | MySQL 8                                           |
@@ -118,7 +118,7 @@ Three tables, each keyed by item and month:
    ```bash
    cp src/main/resources/application-local.properties.example src/main/resources/application-local.properties
    ```
-   Then edit `application-local.properties` and replace `change_me` with your MySQL root password. The `local` profile is active by default, so Spring picks it up automatically. Tables are created on startup from `src/main/resources/schema.sql`.
+   Then edit `application-local.properties`: replace `change_me` with your MySQL root password, and `change_me_too` with the password you want for the admin login. (You can also set the `ADMIN_PASSWORD` environment variable. If neither is set, the app generates a random admin password at startup and prints it in the log.) The `local` profile is active by default, so Spring picks it up automatically. Tables are created on startup from `src/main/resources/schema.sql`.
 
 4. Run it:
    ```bash
@@ -131,7 +131,7 @@ Three tables, each keyed by item and month:
 
 This app was built and defended using 11 monthly NBS releases (Nov 2023 – Oct 2024, excluding May 2024), giving 23 months of national price history from Nov 2022 to Oct 2024 (May 2023 is the only missing month). Each release carries three months — the current month, the previous month, and the same month a year earlier. The previous month is already in the prior release, so each file adds about 2 new months (the current month and the year-ago month). The number of files you load therefore sets the depth of the trends and the quality of the forecast.
 
-Download the monthly **Selected Food Prices Watch** releases from [nigerianstat.gov.ng](https://nigerianstat.gov.ng) and upload each through the `/upload` page.
+Download the monthly **Selected Food Prices Watch** releases from [nigerianstat.gov.ng](https://nigerianstat.gov.ng). Then sign in at `http://localhost:8080/login` (username `admin` unless you set `ADMIN_USERNAME`, with the password from step 3) and import each file on the `/admin/upload` page.
 
 ## Project structure
 
@@ -139,7 +139,8 @@ Download the monthly **Selected Food Prices Watch** releases from [nigerianstat.
 stapletrack-ng/
 ├── src/main/java/ng/stapletrack/
 │   ├── StapleTrackNgApplication.java
-│   ├── controller/       # Home, Upload, Dashboard, Extremes, Zones, Forecast pages + JSON API controllers
+│   ├── config/           # SecurityConfig — public chart pages, admin-only /admin/** import
+│   ├── controller/       # Home, Dashboard, Extremes, Zones, Forecast, Login, admin Upload + JSON API controllers
 │   ├── service/          # ImportService, PriceQueryService, ExtremesService, ZonesService,
 │   │   │                 #   NigeriaMapRenderer, Spread, StateNames, Zones
 │   │   └── forecast/     # LinearRegression, ForecastService, ForecastResult, ForecastChart
@@ -171,6 +172,7 @@ stapletrack-ng/
 - [x] Three JPA entities + repositories (`NationalPrice`, `ZonalPrice`, `StateExtreme`)
 - [x] Apache POI parser for the NBS xlsx (both sheets)
 - [x] Upload endpoint + dedupe on unique keys
+- [x] Admin-only import (Spring Security login; upload hidden from the public)
 - [x] National trend dashboard (line chart)
 - [x] Extremes explorer (cheapest/priciest state per item per month)
 - [x] Zonal disparity view (bar chart across 6 zones)
